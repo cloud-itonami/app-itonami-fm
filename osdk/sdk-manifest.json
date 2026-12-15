@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-fm-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiFm",
+  "ontologySha256": "0360ed2c13912b1c153c5668a3c18f344b64d050a0404a6dcf84c13c9381ade5",
+  "ontologyMetadataSha256": "c6974b62c70c1de44b7a76190ce8a995919405f6dd6d193f142005cf5c271e0e",
+  "sdkTreeSha256": "6462e8df83de3f85ebbca5598625ec5ebc23911f621a2542303ef9fd9e5ebf51",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "a89afbecafb101363897660bba40b45f548b2faf52e37bd13d5327312bfeb528"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "1bec793fe792a22ee6be4181095ce0bb79ce5551ed45600936af018f9167d1b2"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "6ee805627de7d99137cf9b8b49423dbf16a796540e864c44fc03578345abb2b7"
+    },
+    {
+      "path": "sdk/ontology/actions/inspectSeedContents.ts",
+      "sha256": "694266fd9f08c847f796c413517f7a2c2ebd81be573b051c432a9e16d1d99632"
+    },
+    {
+      "path": "sdk/ontology/actions/registerBlueprintDefinition.ts",
+      "sha256": "e23f724a912e1784c2da758acfbb1475efe5d66b08f8ed5d9f964305d6b070db"
+    },
+    {
+      "path": "sdk/ontology/actions/runTestAssertions.ts",
+      "sha256": "691bb7e707527294eceb736efca089dabb40ccbff9e978ad34f1179eb661aaae"
+    },
+    {
+      "path": "sdk/ontology/actions/seedBaselineRecords.ts",
+      "sha256": "8308607dfce876bf5151716a749fc107352ce6cdac0ce137878d3438dc8614a5"
+    },
+    {
+      "path": "sdk/ontology/actions/syncDomainClassification.ts",
+      "sha256": "02dd3694d52109a011d6e3a648091c752f6fdab27d4a7348e9d8ccfd9330de51"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "985a56b4b6405ccb679e78d1c3009c7c5c035fea4821ad463ccbae610e8f4b82"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "905a41ca754486cf8c250a6f05a4e1878a5a2dbb15a5f2eac77aae1006197832"
+    },
+    {
+      "path": "sdk/ontology/objects/BlueprintDefinition.ts",
+      "sha256": "1cfe18d53edcb85afe21de6d97be7e00da177af5d572a664aae2f8e7b48be4b9"
+    },
+    {
+      "path": "sdk/ontology/objects/FundBaselineRecord.ts",
+      "sha256": "c2d58c15a3deaeff6ea1ec2ba97e17a7ab244353297d03d8ef8d8209af470ded"
+    },
+    {
+      "path": "sdk/ontology/objects/FundDomainClassification.ts",
+      "sha256": "f5881f5972fb90b5192414cdb2daab217ce69bdd7ac7b3b1e9a399d40d951758"
+    },
+    {
+      "path": "sdk/ontology/objects/OperatorQuickstartDoc.ts",
+      "sha256": "c68cde258943dd89cd80b23dddac72f8b0e8dece214b181f9087af2fa2c70f33"
+    },
+    {
+      "path": "sdk/ontology/objects/SeedExecutionRun.ts",
+      "sha256": "940c6f23f2c87aceea51885ac0fa7daaf688d58aa9628ffe33dfc21b1179423c"
+    },
+    {
+      "path": "sdk/ontology/objects/TestAssertionSuite.ts",
+      "sha256": "a2c69d22fe1244323868029a1192bff56264561b09037ca43615348364767d85"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

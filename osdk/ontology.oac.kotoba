@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-fm
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.fundbaselineregistry.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-fm")
+  (:iri-base "https://itonami.cloud/ns/fund-baseline-registry#")
+
+  (class :fund-baseline-registry/FundBaselineRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:fund-baseline-registry/DomainGovernedArtifact])
+    (:primary-key :fund-baseline-registry/entityId)
+    (:required [:fund-baseline-registry/entityId :fund-baseline-registry/fundDomain :fund-baseline-registry/fundName :fund-baseline-registry/isicCode :fund-baseline-registry/seedTimestamp :fund-baseline-registry/activeFlag])
+    (:invariant "Every FundBaselineRecord must have a non-null fundDomain that exists in FundDomainClassification.domainKey, and isicCode must match the ISIC")
+    (:meaning "Invariant enforcer ensuring every FundBaselineRecord maps to exactly one FundDomainClassification and carries a valid ISIC Rev.5 code."))
+
+  (class :fund-baseline-registry/FundDomainClassification
+    (:extends [:kotoba/Resource])
+    (:implements [:fund-baseline-registry/DomainGovernedArtifact])
+    (:primary-key :fund-baseline-registry/entityId)
+    (:required [:fund-baseline-registry/entityId :fund-baseline-registry/domainKey :fund-baseline-registry/domainLabel :fund-baseline-registry/recordCount :fund-baseline-registry/lastSyncedAt])
+    (:invariant "For any given SeedExecutionRun, the set of produced FundBaselineRecords must have unique entityId values with no duplicates across runs.")
+    (:meaning "Guarantees that re-running seed.ts produces the same 165 records without duplication."))
+
+  (class :fund-baseline-registry/SeedExecutionRun
+    (:extends [:kotoba/Resource])
+    (:implements [:fund-baseline-registry/DomainGovernedArtifact])
+    (:primary-key :fund-baseline-registry/entityId)
+    (:required [:fund-baseline-registry/entityId :fund-baseline-registry/runTimestamp :fund-baseline-registry/totalRecordsWritten :fund-baseline-registry/dryRunFlag :fund-baseline-registry/executionStatus])
+    (:invariant "A TestAssertionSuite with assertionCount > 0 must have allPassedFlag = true only when every assertion's expected set is non-empty and matche")
+    (:meaning "Ensures that test assertions in TestAssertionSuite are bound to the README contract bullets and cannot silently pass on empty sets."))
+
+  (class :fund-baseline-registry/TestAssertionSuite
+    (:extends [:kotoba/Resource])
+    (:implements [:fund-baseline-registry/DomainGovernedArtifact])
+    (:primary-key :fund-baseline-registry/entityId)
+    (:required [:fund-baseline-registry/entityId :fund-baseline-registry/suiteName :fund-baseline-registry/testCount :fund-baseline-registry/assertionCount :fund-baseline-registry/lastRunAt :fund-baseline-registry/allPassedFlag])
+    (:invariant "BlueprintDefinition.waveNumber must equal the wave declared in PROJECT.jsonld for the repository cloud-itonami/app-itonami-fm.")
+    (:meaning "Maintains consistency between the blueprint wave number and the repository's registry catalog entry."))
+
+  (class :fund-baseline-registry/BlueprintDefinition
+    (:extends [:kotoba/Resource])
+    (:implements [:fund-baseline-registry/DomainGovernedArtifact])
+    (:primary-key :fund-baseline-registry/entityId)
+    (:required [:fund-baseline-registry/entityId :fund-baseline-registry/blueprintId :fund-baseline-registry/blueprintName :fund-baseline-registry/isicRev5Code :fund-baseline-registry/domainPath :fund-baseline-registry/waveNumber])
+    (:invariant "OperatorQuickstartDoc.lastUpdatedAt must be greater than or equal to the most recent SeedExecutionRun.runTimestamp.")
+    (:meaning "Ensures the OperatorQuickstartDoc reflects the current state of the seed and test infrastructure."))
+
+  (class :fund-baseline-registry/OperatorQuickstartDoc
+    (:extends [:kotoba/Resource])
+    (:implements [:fund-baseline-registry/DomainGovernedArtifact])
+    (:primary-key :fund-baseline-registry/entityId)
+    (:required [:fund-baseline-registry/entityId :fund-baseline-registry/docPath :fund-baseline-registry/lastUpdatedAt :fund-baseline-registry/hasMeasuredDataFlag])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Documentation artifact providing measured operational guidance on what operators can and cannot do with the seed."))
+
+  (relation :fund-baseline-registry/fundBaselineBelongsToDomain
+    (:from :fund-baseline-registry/FundBaselineRecord)
+    (:to :fund-baseline-registry/FundDomainClassification)
+    (:foreign-key :fund-baseline-registry/entityId))
+
+  (relation :fund-baseline-registry/seedRunProducedRecords
+    (:from :fund-baseline-registry/SeedExecutionRun)
+    (:to :fund-baseline-registry/FundBaselineRecord)
+    (:foreign-key :fund-baseline-registry/entityId))
+
+  (relation :fund-baseline-registry/testSuiteValidatesSeed
+    (:from :fund-baseline-registry/TestAssertionSuite)
+    (:to :fund-baseline-registry/SeedExecutionRun)
+    (:foreign-key :fund-baseline-registry/entityId))
+
+  (relation :fund-baseline-registry/blueprintDefinesDomain
+    (:from :fund-baseline-registry/BlueprintDefinition)
+    (:to :fund-baseline-registry/FundDomainClassification)
+    (:foreign-key :fund-baseline-registry/entityId))
+
+  (relation :fund-baseline-registry/quickstartDocCoversBlueprint
+    (:from :fund-baseline-registry/OperatorQuickstartDoc)
+    (:to :fund-baseline-registry/BlueprintDefinition)
+    (:foreign-key :fund-baseline-registry/entityId))
+
+  (action :fund-baseline-registry/seed-baseline-records
+    (:target :fund-baseline-registry/FundBaselineRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Writes fund baseline records to the PDS using the seed.ts script, covering all six public fund domains."))
+
+  (action :fund-baseline-registry/inspect-seed-contents
+    (:target :fund-baseline-registry/SeedExecutionRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Counts what the seed script would write without actually submitting, using inspect_seed.cljk."))
+
+  (action :fund-baseline-registry/run-test-assertions
+    (:target :fund-baseline-registry/TestAssertionSuite)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes the test suite via kbb to validate that seed output matches expected contracts."))
+
+  (action :fund-baseline-registry/register-blueprint-definition
+    (:target :fund-baseline-registry/BlueprintDefinition)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers or updates the blueprint.edn metadata in the itonami registry catalog."))
+
+  (action :fund-baseline-registry/sync-domain-classification
+    (:target :fund-baseline-registry/FundDomainClassification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Synchronizes the record count and metadata for a fund domain classification against the latest seed output."))
+
+)
