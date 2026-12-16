@@ -17,36 +17,39 @@ import type {
 
 export namespace TestAssertionSuite {
   export type PropertyKeys =
-    | 'allPassedFlag'
-    | 'assertionCount'
+    | 'allPassed'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
+    | 'executedAt'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastRunAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'suiteId'
     | 'suiteName'
-    | 'testCount'
+    | 'totalAssertions'
+    | 'totalTests'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly validatingSuite: SeedExecutionRun.ObjectSet;
+    readonly validatingSuites: SeedExecutionRun.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AllPassedFlag'
+     *   display name: 'AllPassed'
      */
-    readonly allPassedFlag: $PropType['boolean'] | undefined;
+    readonly allPassed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AssertionCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assertionCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,9 +65,9 @@ export namespace TestAssertionSuite {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'ExecutedAt'
      */
-    readonly entityId: $PropType['string'];
+    readonly executedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -80,9 +83,21 @@ export namespace TestAssertionSuite {
     /**
      *   property status: active
      *
-     *   display name: 'LastRunAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastRunAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SuiteId'
+     */
+    readonly suiteId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -92,9 +107,15 @@ export namespace TestAssertionSuite {
     /**
      *   property status: active
      *
-     *   display name: 'TestCount'
+     *   display name: 'TotalAssertions'
      */
-    readonly testCount: $PropType['integer'] | undefined;
+    readonly totalAssertions: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalTests'
+     */
+    readonly totalTests: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +149,16 @@ export interface TestAssertionSuite extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'TestAssertionSuite';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'suiteId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: TestAssertionSuite.ObjectSet;
     props: TestAssertionSuite.Props;
     linksType: TestAssertionSuite.Links;
     strictProps: TestAssertionSuite.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'suiteId';
     apiName: 'TestAssertionSuite';
-    description: 'A test suite from run_tests.cljk that validates seed output against expected contracts.';
+    description: 'A test assertion suite record capturing the expected and actual results of seed validation tests.';
     displayName: 'Test Assertion Suite';
     icon: {
       type: 'blueprint';
@@ -146,30 +167,30 @@ export interface TestAssertionSuite extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      validatingSuite: $ObjectMetadata.Link<SeedExecutionRun, true>;
+      validatingSuites: $ObjectMetadata.Link<SeedExecutionRun, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'suiteId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AllPassedFlag'
+       *   display name: 'AllPassed'
        */
-      allPassedFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
+      allPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AssertionCount'
+       *   display name: 'CanonicalTargetId'
        */
-      assertionCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,9 +206,9 @@ export interface TestAssertionSuite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'ExecutedAt'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      executedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +224,21 @@ export interface TestAssertionSuite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastRunAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastRunAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SuiteId'
+       */
+      suiteId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +248,15 @@ export interface TestAssertionSuite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TestCount'
+       *   display name: 'TotalAssertions'
        */
-      testCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      totalAssertions: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalTests'
+       */
+      totalTests: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +272,7 @@ export interface TestAssertionSuite extends $ObjectTypeDefinition {
     };
     rid: 'ri.TestAssertionSuite';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'suiteId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const TestAssertionSuite = {
   type: 'object',
   apiName: 'TestAssertionSuite',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'suiteId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.TestAssertionSuite',

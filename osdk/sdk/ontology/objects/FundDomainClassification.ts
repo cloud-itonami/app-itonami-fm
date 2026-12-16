@@ -18,24 +18,40 @@ import type {
 
 export namespace FundDomainClassification {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'classificationId'
     | 'createdAt'
     | 'domainKey'
-    | 'domainLabel'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastSyncedAt'
-    | 'recordCount'
+    | 'isicRev5Code'
+    | 'ontologyVerificationState'
+    | 'registryCatalogEntry'
+    | 'repositoryAnchorId'
+    | 'syncedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly baselineRecords: $SingleLinkAccessor<FundBaselineRecord>;
-    readonly definingBlueprint: $SingleLinkAccessor<BlueprintDefinition>;
+    readonly classification: $SingleLinkAccessor<FundBaselineRecord>;
+    readonly domainClassifications: BlueprintDefinition.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationId'
+     */
+    readonly classificationId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -51,12 +67,6 @@ export namespace FundDomainClassification {
     /**
      *   property status: active
      *
-     *   display name: 'DomainLabel'
-     */
-    readonly domainLabel: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
@@ -65,7 +75,7 @@ export namespace FundDomainClassification {
      *
      *   display name: 'EntityId'
      */
-    readonly entityId: $PropType['string'];
+    readonly entityId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +91,33 @@ export namespace FundDomainClassification {
     /**
      *   property status: active
      *
-     *   display name: 'LastSyncedAt'
+     *   display name: 'IsicRev5Code'
      */
-    readonly lastSyncedAt: $PropType['timestamp'] | undefined;
+    readonly isicRev5Code: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly recordCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistryCatalogEntry'
+     */
+    readonly registryCatalogEntry: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SyncedAt'
+     */
+    readonly syncedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -123,16 +151,16 @@ export interface FundDomainClassification extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'FundDomainClassification';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'classificationId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: FundDomainClassification.ObjectSet;
     props: FundDomainClassification.Props;
     linksType: FundDomainClassification.Links;
     strictProps: FundDomainClassification.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'classificationId';
     apiName: 'FundDomainClassification';
-    description: 'A classification category within the fund baseline domain, such as sovereign_fund or pension_fund.';
+    description: 'A classification entry mapping a fund domain to its ISIC Rev.5 code and registry catalog metadata.';
     displayName: 'Fund Domain Classification';
     icon: {
       type: 'blueprint';
@@ -141,19 +169,31 @@ export interface FundDomainClassification extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      baselineRecords: $ObjectMetadata.Link<FundBaselineRecord, false>;
-      definingBlueprint: $ObjectMetadata.Link<BlueprintDefinition, false>;
+      classification: $ObjectMetadata.Link<FundBaselineRecord, false>;
+      domainClassifications: $ObjectMetadata.Link<BlueprintDefinition, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'classificationId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationId'
+       */
+      classificationId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -169,12 +209,6 @@ export interface FundDomainClassification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DomainLabel'
-       */
-      domainLabel: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
@@ -183,7 +217,7 @@ export interface FundDomainClassification extends $ObjectTypeDefinition {
        *
        *   display name: 'EntityId'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,15 +233,33 @@ export interface FundDomainClassification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastSyncedAt'
+       *   display name: 'IsicRev5Code'
        */
-      lastSyncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isicRev5Code: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordCount'
+       *   display name: 'OntologyVerificationState'
        */
-      recordCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistryCatalogEntry'
+       */
+      registryCatalogEntry: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SyncedAt'
+       */
+      syncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,7 +275,7 @@ export interface FundDomainClassification extends $ObjectTypeDefinition {
     };
     rid: 'ri.FundDomainClassification';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'classificationId';
     type: 'object';
     visibility: undefined;
   };
@@ -233,7 +285,7 @@ export const FundDomainClassification = {
   type: 'object',
   apiName: 'FundDomainClassification',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'classificationId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.FundDomainClassification',

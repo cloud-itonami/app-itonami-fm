@@ -17,28 +17,56 @@ import type {
 
 export namespace OperatorQuickstartDoc {
   export type PropertyKeys =
+    | 'blueprintId'
+    | 'canonicalTargetId'
+    | 'contentHash'
     | 'createdAt'
+    | 'docId'
     | 'docPath'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasMeasuredDataFlag'
-    | 'lastUpdatedAt'
+    | 'lastVerifiedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coveredBlueprint: BlueprintDefinition.ObjectSet;
+    readonly referencingBlueprint: $SingleLinkAccessor<BlueprintDefinition>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'BlueprintId'
+     */
+    readonly blueprintId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContentHash'
+     */
+    readonly contentHash: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DocId'
+     */
+    readonly docId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -54,12 +82,6 @@ export namespace OperatorQuickstartDoc {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -72,15 +94,21 @@ export namespace OperatorQuickstartDoc {
     /**
      *   property status: active
      *
-     *   display name: 'HasMeasuredDataFlag'
+     *   display name: 'LastVerifiedAt'
      */
-    readonly hasMeasuredDataFlag: $PropType['boolean'] | undefined;
+    readonly lastVerifiedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdatedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastUpdatedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,16 +142,16 @@ export interface OperatorQuickstartDoc extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'OperatorQuickstartDoc';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'docId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: OperatorQuickstartDoc.ObjectSet;
     props: OperatorQuickstartDoc.Props;
     linksType: OperatorQuickstartDoc.Links;
     strictProps: OperatorQuickstartDoc.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'docId';
     apiName: 'OperatorQuickstartDoc';
-    description: 'Documentation artifact providing measured operational guidance on what operators can and cannot do with the seed.';
+    description: 'A documentation artifact recording the operator quickstart guide with measured capabilities and constraints.';
     displayName: 'Operator Quickstart Document';
     icon: {
       type: 'blueprint';
@@ -132,24 +160,48 @@ export interface OperatorQuickstartDoc extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredBlueprint: $ObjectMetadata.Link<BlueprintDefinition, true>;
+      referencingBlueprint: $ObjectMetadata.Link<BlueprintDefinition, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'docId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'BlueprintId'
+       */
+      blueprintId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContentHash'
+       */
+      contentHash: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DocId'
+       */
+      docId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -165,12 +217,6 @@ export interface OperatorQuickstartDoc extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -183,15 +229,21 @@ export interface OperatorQuickstartDoc extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasMeasuredDataFlag'
+       *   display name: 'LastVerifiedAt'
        */
-      hasMeasuredDataFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastVerifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdatedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastUpdatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,7 +259,7 @@ export interface OperatorQuickstartDoc extends $ObjectTypeDefinition {
     };
     rid: 'ri.OperatorQuickstartDoc';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'docId';
     type: 'object';
     visibility: undefined;
   };
@@ -217,7 +269,7 @@ export const OperatorQuickstartDoc = {
   type: 'object',
   apiName: 'OperatorQuickstartDoc',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'docId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.OperatorQuickstartDoc',

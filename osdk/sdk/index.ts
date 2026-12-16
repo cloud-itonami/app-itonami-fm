@@ -14,6 +14,8 @@ export {
   BlueprintDefinition,
   FundBaselineRecord,
   FundDomainClassification,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   OperatorQuickstartDoc,
   SeedExecutionRun,
   TestAssertionSuite,

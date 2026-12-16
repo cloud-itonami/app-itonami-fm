@@ -2,7 +2,7 @@
   "actionTypes": {
     "inspect-seed-contents": {
       "apiName": "inspect-seed-contents",
-      "description": "Counts what the seed script would write without actually submitting, using inspect_seed.cljk.",
+      "description": "Counts and summarizes seed contents without transmitting records to the PDS.",
       "displayName": "Inspect Seed Contents",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedAt",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -20,30 +38,12 @@
           "required": true,
           "typeClasses": []
         },
-        "dryRunFlag": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "DryRunFlag",
-          "required": true,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -73,15 +73,6 @@
               }
             }
           }
-        },
-        "executionStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionStatus",
-          "required": false,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -118,22 +109,58 @@
             }
           }
         },
-        "runTimestamp": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RunTimestamp",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "totalRecordsWritten": {
+        "recordCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "TotalRecordsWritten",
+          "displayName": "RecordCount",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "runId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RunId",
+          "required": true,
+          "typeClasses": []
+        },
+        "startedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "StartedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "suiteId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SuiteId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -160,7 +187,7 @@
     },
     "register-blueprint-definition": {
       "apiName": "register-blueprint-definition",
-      "description": "Registers or updates the blueprint.edn metadata in the itonami registry catalog.",
+      "description": "Registers a new blueprint definition with ISIC Rev.5 classification and domain path metadata.",
       "displayName": "Register Blueprint Definition",
       "operations": [
         {
@@ -187,6 +214,24 @@
           "required": true,
           "typeClasses": []
         },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "classificationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClassificationId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -202,7 +247,7 @@
           },
           "description": "",
           "displayName": "DomainPath",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -211,15 +256,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -294,6 +330,33 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -311,15 +374,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "waveNumber": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "WaveNumber",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.register-blueprint-definition",
@@ -327,7 +381,7 @@
     },
     "run-test-assertions": {
       "apiName": "run-test-assertions",
-      "description": "Executes the test suite via kbb to validate that seed output matches expected contracts.",
+      "description": "Executes the test assertion suite against the current seed output and records pass/fail results.",
       "displayName": "Run Test Assertions",
       "operations": [
         {
@@ -336,22 +390,22 @@
         }
       ],
       "parameters": {
-        "allPassedFlag": {
+        "allPassed": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "AllPassedFlag",
+          "displayName": "AllPassed",
           "required": false,
           "typeClasses": []
         },
-        "assertionCount": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AssertionCount",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -372,13 +426,13 @@
           "required": true,
           "typeClasses": []
         },
-        "entityId": {
+        "executedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "EntityId",
-          "required": true,
+          "displayName": "ExecutedAt",
+          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -443,13 +497,31 @@
             }
           }
         },
-        "lastRunAt": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastRunAt",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "suiteId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SuiteId",
+          "required": true,
           "typeClasses": []
         },
         "suiteName": {
@@ -461,12 +533,21 @@
           "required": true,
           "typeClasses": []
         },
-        "testCount": {
+        "totalAssertions": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "TestCount",
+          "displayName": "TotalAssertions",
+          "required": true,
+          "typeClasses": []
+        },
+        "totalTests": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TotalTests",
           "required": true,
           "typeClasses": []
         },
@@ -494,7 +575,7 @@
     },
     "seed-baseline-records": {
       "apiName": "seed-baseline-records",
-      "description": "Writes fund baseline records to the PDS using the seed.ts script, covering all six public fund domains.",
+      "description": "Writes fund baseline records to the PDS from the seed manifest, creating a new SeedExecutionRun.",
       "displayName": "Seed Baseline Records",
       "operations": [
         {
@@ -503,12 +584,21 @@
         }
       ],
       "parameters": {
-        "activeFlag": {
+        "aumAmount": {
           "dataType": {
-            "type": "boolean"
+            "type": "double"
           },
           "description": "",
-          "displayName": "ActiveFlag",
+          "displayName": "AumAmount",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -566,21 +656,21 @@
             }
           }
         },
-        "fundDomain": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FundDomain",
-          "required": true,
-          "typeClasses": []
-        },
         "fundName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "FundName",
+          "required": true,
+          "typeClasses": []
+        },
+        "fundType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FundType",
           "required": true,
           "typeClasses": []
         },
@@ -625,15 +715,42 @@
           },
           "description": "",
           "displayName": "IsicCode",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "seedTimestamp": {
+        "lastUpdated": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "SeedTimestamp",
+          "displayName": "LastUpdated",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "runId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RunId",
           "required": false,
           "typeClasses": []
         },
@@ -661,7 +778,7 @@
     },
     "sync-domain-classification": {
       "apiName": "sync-domain-classification",
-      "description": "Synchronizes the record count and metadata for a fund domain classification against the latest seed output.",
+      "description": "Synchronizes domain classification entries against the ISIC Rev.5 structure table source.",
       "displayName": "Sync Domain Classification",
       "operations": [
         {
@@ -670,6 +787,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "classificationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClassificationId",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -688,15 +823,6 @@
           "required": true,
           "typeClasses": []
         },
-        "domainLabel": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DomainLabel",
-          "required": true,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
@@ -712,7 +838,7 @@
           },
           "description": "",
           "displayName": "EntityId",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -777,22 +903,49 @@
             }
           }
         },
-        "lastSyncedAt": {
+        "isicRev5Code": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "IsicRev5Code",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registryCatalogEntry": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RegistryCatalogEntry",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "syncedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastSyncedAt",
+          "displayName": "SyncedAt",
           "required": false,
-          "typeClasses": []
-        },
-        "recordCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "RecordCount",
-          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -820,117 +973,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-fm under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BlueprintDefinition": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -939,19 +1084,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "domainClassifications",
-          "cardinality": "MANY",
-          "displayName": "domainClassifications",
-          "linkTypeRid": "ri.BlueprintDefinition.blueprint-defines-domain.FundDomainClassification",
+          "apiName": "governingBlueprint",
+          "cardinality": "ONE",
+          "displayName": "governingBlueprint",
+          "foreignKeyPropertyApiName": "classificationId",
+          "linkTypeRid": "ri.FundDomainClassification.classification-governed-by-blueprint.BlueprintDefinition",
           "objectTypeApiName": "FundDomainClassification",
           "status": "ACTIVE"
         },
         {
-          "apiName": "coveringDocs",
-          "cardinality": "ONE",
-          "displayName": "coveringDocs",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.OperatorQuickstartDoc.quickstart-doc-covers-blueprint.BlueprintDefinition",
+          "apiName": "referencedDocs",
+          "cardinality": "MANY",
+          "displayName": "referencedDocs",
+          "linkTypeRid": "ri.BlueprintDefinition.blueprint-references-quickstart-doc.OperatorQuickstartDoc",
           "objectTypeApiName": "OperatorQuickstartDoc",
           "status": "ACTIVE"
         }
@@ -960,7 +1105,7 @@
         "aliases": [],
         "apiName": "BlueprintDefinition",
         "datasources": [],
-        "description": "The blueprint.edn configuration that defines the domain identity, ISIC classification, and registry metadata for this repository.",
+        "description": "A blueprint definition record containing domain metadata, ISIC classification, and structural constraints for the fund baseline domain.",
         "displayName": "Blueprint Definition",
         "icon": {
           "color": "#2D72D2",
@@ -968,7 +1113,7 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "blueprintId",
         "properties": {
           "blueprintId": {
             "dataType": {
@@ -988,6 +1133,30 @@
             },
             "displayName": "BlueprintName",
             "rid": "ri.BlueprintDefinition.blueprintName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BlueprintDefinition.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "classificationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClassificationId",
+            "rid": "ri.BlueprintDefinition.classificationId",
             "status": {
               "type": "active"
             },
@@ -1030,18 +1199,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.BlueprintDefinition.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1078,6 +1235,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BlueprintDefinition.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.BlueprintDefinition.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BlueprintDefinition.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1101,30 +1294,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "waveNumber": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "WaveNumber",
-            "rid": "ri.BlueprintDefinition.waveNumber",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.BlueprintDefinition",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "blueprintId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "FundBaselineRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1133,10 +1314,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "domainClassification",
+          "apiName": "baselineRecords",
           "cardinality": "MANY",
-          "displayName": "domainClassification",
-          "linkTypeRid": "ri.FundBaselineRecord.fund-baseline-belongs-to-domain.FundDomainClassification",
+          "displayName": "baselineRecords",
+          "linkTypeRid": "ri.FundBaselineRecord.fund-baseline-belongs-to-classification.FundDomainClassification",
           "objectTypeApiName": "FundDomainClassification",
           "status": "ACTIVE"
         },
@@ -1144,9 +1325,27 @@
           "apiName": "producingRun",
           "cardinality": "ONE",
           "displayName": "producingRun",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SeedExecutionRun.seed-run-produced-records.FundBaselineRecord",
+          "foreignKeyPropertyApiName": "runId",
+          "linkTypeRid": "ri.SeedExecutionRun.seed-run-produces-baseline-records.FundBaselineRecord",
           "objectTypeApiName": "SeedExecutionRun",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.fund-baseline-registry-to-repository-anchor.FundBaselineRecord",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.fund-baseline-registry-to-canonical-parent.FundBaselineRecord",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1154,7 +1353,7 @@
         "aliases": [],
         "apiName": "FundBaselineRecord",
         "datasources": [],
-        "description": "A single baseline record for an investment fund managed under fund.etzhayyim.com, covering all six public fund domains.",
+        "description": "A single baseline record for an investment fund entity (sovereign, mutual, pension, private, government, or allocator) as defined in the seed manifest.",
         "displayName": "Fund Baseline Record",
         "icon": {
           "color": "#2D72D2",
@@ -1164,12 +1363,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "activeFlag": {
+          "aumAmount": {
             "dataType": {
-              "type": "boolean"
+              "type": "double"
             },
-            "displayName": "ActiveFlag",
-            "rid": "ri.FundBaselineRecord.activeFlag",
+            "displayName": "AumAmount",
+            "rid": "ri.FundBaselineRecord.aumAmount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FundBaselineRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1224,24 +1435,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fundDomain": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FundDomain",
-            "rid": "ri.FundBaselineRecord.fundDomain",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "fundName": {
             "dataType": {
               "type": "string"
             },
             "displayName": "FundName",
             "rid": "ri.FundBaselineRecord.fundName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "fundType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FundType",
+            "rid": "ri.FundBaselineRecord.fundType",
             "status": {
               "type": "active"
             },
@@ -1272,12 +1483,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "seedTimestamp": {
+          "lastUpdated": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "SeedTimestamp",
-            "rid": "ri.FundBaselineRecord.seedTimestamp",
+            "displayName": "LastUpdated",
+            "rid": "ri.FundBaselineRecord.lastUpdated",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FundBaselineRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FundBaselineRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "runId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RunId",
+            "rid": "ri.FundBaselineRecord.runId",
             "status": {
               "type": "active"
             },
@@ -1318,7 +1565,7 @@
     "FundDomainClassification": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1327,20 +1574,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "baselineRecords",
+          "apiName": "classification",
           "cardinality": "ONE",
-          "displayName": "baselineRecords",
+          "displayName": "classification",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FundBaselineRecord.fund-baseline-belongs-to-domain.FundDomainClassification",
+          "linkTypeRid": "ri.FundBaselineRecord.fund-baseline-belongs-to-classification.FundDomainClassification",
           "objectTypeApiName": "FundBaselineRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "definingBlueprint",
-          "cardinality": "ONE",
-          "displayName": "definingBlueprint",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.BlueprintDefinition.blueprint-defines-domain.FundDomainClassification",
+          "apiName": "domainClassifications",
+          "cardinality": "MANY",
+          "displayName": "domainClassifications",
+          "linkTypeRid": "ri.FundDomainClassification.classification-governed-by-blueprint.BlueprintDefinition",
           "objectTypeApiName": "BlueprintDefinition",
           "status": "ACTIVE"
         }
@@ -1349,7 +1595,7 @@
         "aliases": [],
         "apiName": "FundDomainClassification",
         "datasources": [],
-        "description": "A classification category within the fund baseline domain, such as sovereign_fund or pension_fund.",
+        "description": "A classification entry mapping a fund domain to its ISIC Rev.5 code and registry catalog metadata.",
         "displayName": "Fund Domain Classification",
         "icon": {
           "color": "#2D72D2",
@@ -1357,8 +1603,32 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "classificationId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FundDomainClassification.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "classificationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClassificationId",
+            "rid": "ri.FundDomainClassification.classificationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1377,18 +1647,6 @@
             },
             "displayName": "DomainKey",
             "rid": "ri.FundDomainClassification.domainKey",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "domainLabel": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DomainLabel",
-            "rid": "ri.FundDomainClassification.domainLabel",
             "status": {
               "type": "active"
             },
@@ -1443,24 +1701,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastSyncedAt": {
+          "isicRev5Code": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastSyncedAt",
-            "rid": "ri.FundDomainClassification.lastSyncedAt",
+            "displayName": "IsicRev5Code",
+            "rid": "ri.FundDomainClassification.isicRev5Code",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recordCount": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "RecordCount",
-            "rid": "ri.FundDomainClassification.recordCount",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FundDomainClassification.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registryCatalogEntry": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RegistryCatalogEntry",
+            "rid": "ri.FundDomainClassification.registryCatalogEntry",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FundDomainClassification.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "syncedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SyncedAt",
+            "rid": "ri.FundDomainClassification.syncedAt",
             "status": {
               "type": "active"
             },
@@ -1494,14 +1788,14 @@
         },
         "rid": "ri.FundDomainClassification",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "classificationId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "OperatorQuickstartDoc": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1510,10 +1804,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "coveredBlueprint",
-          "cardinality": "MANY",
-          "displayName": "coveredBlueprint",
-          "linkTypeRid": "ri.OperatorQuickstartDoc.quickstart-doc-covers-blueprint.BlueprintDefinition",
+          "apiName": "referencingBlueprint",
+          "cardinality": "ONE",
+          "displayName": "referencingBlueprint",
+          "foreignKeyPropertyApiName": "blueprintId",
+          "linkTypeRid": "ri.BlueprintDefinition.blueprint-references-quickstart-doc.OperatorQuickstartDoc",
           "objectTypeApiName": "BlueprintDefinition",
           "status": "ACTIVE"
         }
@@ -1522,7 +1817,7 @@
         "aliases": [],
         "apiName": "OperatorQuickstartDoc",
         "datasources": [],
-        "description": "Documentation artifact providing measured operational guidance on what operators can and cannot do with the seed.",
+        "description": "A documentation artifact recording the operator quickstart guide with measured capabilities and constraints.",
         "displayName": "Operator Quickstart Document",
         "icon": {
           "color": "#2D72D2",
@@ -1530,14 +1825,62 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "docId",
         "properties": {
+          "blueprintId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BlueprintId",
+            "rid": "ri.OperatorQuickstartDoc.blueprintId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.OperatorQuickstartDoc.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contentHash": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContentHash",
+            "rid": "ri.OperatorQuickstartDoc.contentHash",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.OperatorQuickstartDoc.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "docId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DocId",
+            "rid": "ri.OperatorQuickstartDoc.docId",
             "status": {
               "type": "active"
             },
@@ -1568,18 +1911,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.OperatorQuickstartDoc.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1604,24 +1935,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hasMeasuredDataFlag": {
+          "lastVerifiedAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "HasMeasuredDataFlag",
-            "rid": "ri.OperatorQuickstartDoc.hasMeasuredDataFlag",
+            "displayName": "LastVerifiedAt",
+            "rid": "ri.OperatorQuickstartDoc.lastVerifiedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdatedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastUpdatedAt",
-            "rid": "ri.OperatorQuickstartDoc.lastUpdatedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.OperatorQuickstartDoc.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.OperatorQuickstartDoc.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1655,14 +1998,14 @@
         },
         "rid": "ri.OperatorQuickstartDoc",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "docId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SeedExecutionRun": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1674,16 +2017,16 @@
           "apiName": "producedRecords",
           "cardinality": "MANY",
           "displayName": "producedRecords",
-          "linkTypeRid": "ri.SeedExecutionRun.seed-run-produced-records.FundBaselineRecord",
+          "linkTypeRid": "ri.SeedExecutionRun.seed-run-produces-baseline-records.FundBaselineRecord",
           "objectTypeApiName": "FundBaselineRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "validatedRuns",
+          "apiName": "validatedRun",
           "cardinality": "ONE",
-          "displayName": "validatedRuns",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TestAssertionSuite.test-suite-validates-seed.SeedExecutionRun",
+          "displayName": "validatedRun",
+          "foreignKeyPropertyApiName": "suiteId",
+          "linkTypeRid": "ri.TestAssertionSuite.test-suite-validates-seed-run.SeedExecutionRun",
           "objectTypeApiName": "TestAssertionSuite",
           "status": "ACTIVE"
         }
@@ -1692,7 +2035,7 @@
         "aliases": [],
         "apiName": "SeedExecutionRun",
         "datasources": [],
-        "description": "A single execution of the seed.ts script, tracking how many records were written to the PDS.",
+        "description": "A record of a single seed execution run, tracking record counts, validation digest, and execution outcome.",
         "displayName": "Seed Execution Run",
         "icon": {
           "color": "#2D72D2",
@@ -1700,26 +2043,38 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "runId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.SeedExecutionRun.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SeedExecutionRun.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dryRunFlag": {
+          "completedAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "DryRunFlag",
-            "rid": "ri.SeedExecutionRun.dryRunFlag",
+            "displayName": "CompletedAt",
+            "rid": "ri.SeedExecutionRun.completedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.SeedExecutionRun.createdAt",
             "status": {
               "type": "active"
             },
@@ -1738,36 +2093,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.SeedExecutionRun.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.SeedExecutionRun.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionStatus",
-            "rid": "ri.SeedExecutionRun.executionStatus",
             "status": {
               "type": "active"
             },
@@ -1786,24 +2117,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "runTimestamp": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "RunTimestamp",
-            "rid": "ri.SeedExecutionRun.runTimestamp",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SeedExecutionRun.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "totalRecordsWritten": {
+          "recordCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "TotalRecordsWritten",
-            "rid": "ri.SeedExecutionRun.totalRecordsWritten",
+            "displayName": "RecordCount",
+            "rid": "ri.SeedExecutionRun.recordCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SeedExecutionRun.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "runId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RunId",
+            "rid": "ri.SeedExecutionRun.runId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "StartedAt",
+            "rid": "ri.SeedExecutionRun.startedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "suiteId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SuiteId",
+            "rid": "ri.SeedExecutionRun.suiteId",
             "status": {
               "type": "active"
             },
@@ -1837,14 +2216,14 @@
         },
         "rid": "ri.SeedExecutionRun",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "runId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "TestAssertionSuite": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1853,10 +2232,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "validatingSuite",
+          "apiName": "validatingSuites",
           "cardinality": "MANY",
-          "displayName": "validatingSuite",
-          "linkTypeRid": "ri.TestAssertionSuite.test-suite-validates-seed.SeedExecutionRun",
+          "displayName": "validatingSuites",
+          "linkTypeRid": "ri.TestAssertionSuite.test-suite-validates-seed-run.SeedExecutionRun",
           "objectTypeApiName": "SeedExecutionRun",
           "status": "ACTIVE"
         }
@@ -1865,7 +2244,7 @@
         "aliases": [],
         "apiName": "TestAssertionSuite",
         "datasources": [],
-        "description": "A test suite from run_tests.cljk that validates seed output against expected contracts.",
+        "description": "A test assertion suite record capturing the expected and actual results of seed validation tests.",
         "displayName": "Test Assertion Suite",
         "icon": {
           "color": "#2D72D2",
@@ -1873,26 +2252,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "suiteId",
         "properties": {
-          "allPassedFlag": {
+          "allPassed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "AllPassedFlag",
-            "rid": "ri.TestAssertionSuite.allPassedFlag",
+            "displayName": "AllPassed",
+            "rid": "ri.TestAssertionSuite.allPassed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "assertionCount": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "AssertionCount",
-            "rid": "ri.TestAssertionSuite.assertionCount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TestAssertionSuite.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1923,12 +2302,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entityId": {
+          "executedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "EntityId",
-            "rid": "ri.TestAssertionSuite.entityId",
+            "displayName": "ExecutedAt",
+            "rid": "ri.TestAssertionSuite.executedAt",
             "status": {
               "type": "active"
             },
@@ -1959,12 +2338,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastRunAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastRunAt",
-            "rid": "ri.TestAssertionSuite.lastRunAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TestAssertionSuite.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TestAssertionSuite.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "suiteId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SuiteId",
+            "rid": "ri.TestAssertionSuite.suiteId",
             "status": {
               "type": "active"
             },
@@ -1983,12 +2386,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "testCount": {
+          "totalAssertions": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "TestCount",
-            "rid": "ri.TestAssertionSuite.testCount",
+            "displayName": "TotalAssertions",
+            "rid": "ri.TestAssertionSuite.totalAssertions",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalTests": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TotalTests",
+            "rid": "ri.TestAssertionSuite.totalTests",
             "status": {
               "type": "active"
             },
@@ -2022,57 +2437,179 @@
         },
         "rid": "ri.TestAssertionSuite",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "suiteId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "fundBaselineRegistryGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "fundBaselineRegistryGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.fund-baseline-registry-to-repository-anchor.FundBaselineRecord",
+          "objectTypeApiName": "FundBaselineRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "fundBaselineRegistryDomainItems",
+          "cardinality": "MANY",
+          "displayName": "fundBaselineRegistryDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.fund-baseline-registry-to-canonical-parent.FundBaselineRecord",
+          "objectTypeApiName": "FundBaselineRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiFm",
-    "description": "Ontology for investment fund baseline records spanning sovereign, mutual, pension, private, government, and investor fund domains as seeded by the cloud-itonami/app-itonami-fm repository.",
+    "description": "Ontology for investment fund baseline records, domain classifications, blueprint definitions, and seed execution governance within the itonami fund management platform.",
     "displayName": "Fund Baseline Registry",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-fm-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

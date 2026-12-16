@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace syncDomainClassification {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationId: {
+      displayName: 'ClassificationId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -19,12 +31,6 @@ export namespace syncDomainClassification {
     };
     domainKey: {
       displayName: 'DomainKey';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    domainLabel: {
-      displayName: 'DomainLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -38,7 +44,7 @@ export namespace syncDomainClassification {
     entityId: {
       displayName: 'EntityId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     executionMode: {
@@ -53,17 +59,35 @@ export namespace syncDomainClassification {
       nullable: false;
       type: 'string';
     };
-    lastSyncedAt: {
-      displayName: 'LastSyncedAt';
+    isicRev5Code: {
+      displayName: 'IsicRev5Code';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    registryCatalogEntry: {
+      displayName: 'RegistryCatalogEntry';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    syncedAt: {
+      displayName: 'SyncedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
-    };
-    recordCount: {
-      displayName: 'RecordCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,26 +104,34 @@ export namespace syncDomainClassification {
   };
 
   /**
-   * Synchronizes the record count and metadata for a fund domain classification against the latest seed output.
+   * Synchronizes domain classification entries against the ISIC Rev.5 structure table source.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationId: ActionParam.PrimitiveType<'string'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly domainKey: ActionParam.PrimitiveType<'string'>;
 
-    readonly domainLabel: ActionParam.PrimitiveType<'string'>;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
+    readonly entityId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastSyncedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isicRev5Code: ActionParam.PrimitiveType<'string'>;
 
-    readonly recordCount: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registryCatalogEntry: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly syncedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace syncDomainClassification {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Synchronizes the record count and metadata for a fund domain classification against the latest seed output.
+     * Synchronizes domain classification entries against the ISIC Rev.5 structure table source.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: syncDomainClassification.Params,
@@ -124,28 +156,32 @@ export namespace syncDomainClassification {
 }
 
 /**
- * Synchronizes the record count and metadata for a fund domain classification against the latest seed output.
+ * Synchronizes domain classification entries against the ISIC Rev.5 structure table source.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} domainKey
- * @param {ActionParam.PrimitiveType<"string">} domainLabel
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"string">} [entityId]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastSyncedAt]
- * @param {ActionParam.PrimitiveType<"integer">} recordCount
+ * @param {ActionParam.PrimitiveType<"string">} isicRev5Code
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} registryCatalogEntry
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [syncedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface syncDomainClassification extends ActionDefinition<syncDomainClassification.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'syncDomainClassification';
-    description: 'Synchronizes the record count and metadata for a fund domain classification against the latest seed output.';
+    description: 'Synchronizes domain classification entries against the ISIC Rev.5 structure table source.';
     displayName: 'Sync Domain Classification';
     modifiedEntities: {
       FundDomainClassification: {
