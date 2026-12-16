@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace seedBaselineRecords {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    activeFlag: {
-      displayName: 'ActiveFlag';
+    aumAmount: {
+      displayName: 'AumAmount';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,14 +47,14 @@ export namespace seedBaselineRecords {
       nullable: false;
       type: 'string';
     };
-    fundDomain: {
-      displayName: 'FundDomain';
+    fundName: {
+      displayName: 'FundName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    fundName: {
-      displayName: 'FundName';
+    fundType: {
+      displayName: 'FundType';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -62,14 +68,32 @@ export namespace seedBaselineRecords {
     isicCode: {
       displayName: 'IsicCode';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    seedTimestamp: {
-      displayName: 'SeedTimestamp';
+    lastUpdated: {
+      displayName: 'LastUpdated';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    runId: {
+      displayName: 'RunId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +110,12 @@ export namespace seedBaselineRecords {
   };
 
   /**
-   * Writes fund baseline records to the PDS using the seed.ts script, covering all six public fund domains.
+   * Writes fund baseline records to the PDS from the seed manifest, creating a new SeedExecutionRun.
    */
   export interface Params {
-    readonly activeFlag?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly aumAmount: ActionParam.PrimitiveType<'double'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,15 +125,21 @@ export namespace seedBaselineRecords {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fundDomain: ActionParam.PrimitiveType<'string'>;
-
     readonly fundName: ActionParam.PrimitiveType<'string'>;
+
+    readonly fundType: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isicCode: ActionParam.PrimitiveType<'string'>;
+    readonly isicCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly seedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly runId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace seedBaselineRecords {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Writes fund baseline records to the PDS using the seed.ts script, covering all six public fund domains.
+     * Writes fund baseline records to the PDS from the seed manifest, creating a new SeedExecutionRun.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: seedBaselineRecords.Params,
@@ -132,29 +164,33 @@ export namespace seedBaselineRecords {
 }
 
 /**
- * Writes fund baseline records to the PDS using the seed.ts script, covering all six public fund domains.
+ * Writes fund baseline records to the PDS from the seed manifest, creating a new SeedExecutionRun.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [activeFlag]
+ * @param {ActionParam.PrimitiveType<"double">} aumAmount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} fundDomain
  * @param {ActionParam.PrimitiveType<"string">} fundName
+ * @param {ActionParam.PrimitiveType<"string">} fundType
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} isicCode
- * @param {ActionParam.PrimitiveType<"timestamp">} [seedTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [isicCode]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [runId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface seedBaselineRecords extends ActionDefinition<seedBaselineRecords.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'seedBaselineRecords';
-    description: 'Writes fund baseline records to the PDS using the seed.ts script, covering all six public fund domains.';
+    description: 'Writes fund baseline records to the PDS from the seed manifest, creating a new SeedExecutionRun.';
     displayName: 'Seed Baseline Records';
     modifiedEntities: {
       FundBaselineRecord: {

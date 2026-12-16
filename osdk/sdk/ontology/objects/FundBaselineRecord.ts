@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { FundDomainClassification } from './FundDomainClassification.js';
 import type { SeedExecutionRun } from './SeedExecutionRun.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,31 +20,43 @@ import type {
 
 export namespace FundBaselineRecord {
   export type PropertyKeys =
-    | 'activeFlag'
+    | 'aumAmount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fundDomain'
     | 'fundName'
+    | 'fundType'
     | 'governanceStatus'
     | 'isicCode'
-    | 'seedTimestamp'
+    | 'lastUpdated'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'runId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly domainClassification: FundDomainClassification.ObjectSet;
+    readonly baselineRecords: FundDomainClassification.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly producingRun: $SingleLinkAccessor<SeedExecutionRun>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveFlag'
+     *   display name: 'AumAmount'
      */
-    readonly activeFlag: $PropType['boolean'] | undefined;
+    readonly aumAmount: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,15 +84,15 @@ export namespace FundBaselineRecord {
     /**
      *   property status: active
      *
-     *   display name: 'FundDomain'
-     */
-    readonly fundDomain: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'FundName'
      */
     readonly fundName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FundType'
+     */
+    readonly fundType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,9 +108,27 @@ export namespace FundBaselineRecord {
     /**
      *   property status: active
      *
-     *   display name: 'SeedTimestamp'
+     *   display name: 'LastUpdated'
      */
-    readonly seedTimestamp: $PropType['timestamp'] | undefined;
+    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RunId'
+     */
+    readonly runId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +171,7 @@ export interface FundBaselineRecord extends $ObjectTypeDefinition {
     strictProps: FundBaselineRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FundBaselineRecord';
-    description: 'A single baseline record for an investment fund managed under fund.etzhayyim.com, covering all six public fund domains.';
+    description: 'A single baseline record for an investment fund entity (sovereign, mutual, pension, private, government, or allocator) as defined in the seed manifest.';
     displayName: 'Fund Baseline Record';
     icon: {
       type: 'blueprint';
@@ -148,14 +180,16 @@ export interface FundBaselineRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      domainClassification: $ObjectMetadata.Link<FundDomainClassification, true>;
+      baselineRecords: $ObjectMetadata.Link<FundDomainClassification, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       producingRun: $ObjectMetadata.Link<SeedExecutionRun, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +198,15 @@ export interface FundBaselineRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveFlag'
+       *   display name: 'AumAmount'
        */
-      activeFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
+      aumAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,15 +234,15 @@ export interface FundBaselineRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FundDomain'
-       */
-      fundDomain: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'FundName'
        */
       fundName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FundType'
+       */
+      fundType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +258,27 @@ export interface FundBaselineRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SeedTimestamp'
+       *   display name: 'LastUpdated'
        */
-      seedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RunId'
+       */
+      runId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

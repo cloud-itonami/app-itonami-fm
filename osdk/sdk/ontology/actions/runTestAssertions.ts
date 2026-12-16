@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace runTestAssertions {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    allPassedFlag: {
-      displayName: 'AllPassedFlag';
+    allPassed: {
+      displayName: 'AllPassed';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    assertionCount: {
-      displayName: 'AssertionCount';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -35,11 +35,11 @@ export namespace runTestAssertions {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
+    executedAt: {
+      displayName: 'ExecutedAt';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'timestamp';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,11 +53,23 @@ export namespace runTestAssertions {
       nullable: false;
       type: 'string';
     };
-    lastRunAt: {
-      displayName: 'LastRunAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    suiteId: {
+      displayName: 'SuiteId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     suiteName: {
       displayName: 'SuiteName';
@@ -65,8 +77,14 @@ export namespace runTestAssertions {
       nullable: false;
       type: 'string';
     };
-    testCount: {
-      displayName: 'TestCount';
+    totalAssertions: {
+      displayName: 'TotalAssertions';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    totalTests: {
+      displayName: 'TotalTests';
       multiplicity: false;
       nullable: false;
       type: 'integer';
@@ -86,28 +104,34 @@ export namespace runTestAssertions {
   };
 
   /**
-   * Executes the test suite via kbb to validate that seed output matches expected contracts.
+   * Executes the test assertion suite against the current seed output and records pass/fail results.
    */
   export interface Params {
-    readonly allPassedFlag?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly allPassed?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly assertionCount: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
+    readonly executedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastRunAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly suiteId: ActionParam.PrimitiveType<'string'>;
 
     readonly suiteName: ActionParam.PrimitiveType<'string'>;
 
-    readonly testCount: ActionParam.PrimitiveType<'integer'>;
+    readonly totalAssertions: ActionParam.PrimitiveType<'integer'>;
+
+    readonly totalTests: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace runTestAssertions {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Executes the test suite via kbb to validate that seed output matches expected contracts.
+     * Executes the test assertion suite against the current seed output and records pass/fail results.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runTestAssertions.Params,
@@ -132,29 +156,32 @@ export namespace runTestAssertions {
 }
 
 /**
- * Executes the test suite via kbb to validate that seed output matches expected contracts.
+ * Executes the test assertion suite against the current seed output and records pass/fail results.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [allPassedFlag]
- * @param {ActionParam.PrimitiveType<"integer">} assertionCount
+ * @param {ActionParam.PrimitiveType<"boolean">} [allPassed]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"timestamp">} [executedAt]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastRunAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} suiteId
  * @param {ActionParam.PrimitiveType<"string">} suiteName
- * @param {ActionParam.PrimitiveType<"integer">} testCount
+ * @param {ActionParam.PrimitiveType<"integer">} totalAssertions
+ * @param {ActionParam.PrimitiveType<"integer">} totalTests
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface runTestAssertions extends ActionDefinition<runTestAssertions.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runTestAssertions';
-    description: 'Executes the test suite via kbb to validate that seed output matches expected contracts.';
+    description: 'Executes the test assertion suite against the current seed output and records pass/fail results.';
     displayName: 'Run Test Assertions';
     modifiedEntities: {
       TestAssertionSuite: {

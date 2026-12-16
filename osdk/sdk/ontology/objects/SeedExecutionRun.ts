@@ -18,24 +18,39 @@ import type {
 
 export namespace SeedExecutionRun {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'completedAt'
     | 'createdAt'
-    | 'dryRunFlag'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
-    | 'executionStatus'
     | 'governanceStatus'
-    | 'runTimestamp'
-    | 'totalRecordsWritten'
+    | 'ontologyVerificationState'
+    | 'recordCount'
+    | 'repositoryAnchorId'
+    | 'runId'
+    | 'startedAt'
+    | 'suiteId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly producedRecords: FundBaselineRecord.ObjectSet;
-    readonly validatedRuns: $SingleLinkAccessor<TestAssertionSuite>;
+    readonly validatedRun: $SingleLinkAccessor<TestAssertionSuite>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedAt'
+     */
+    readonly completedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -45,21 +60,9 @@ export namespace SeedExecutionRun {
     /**
      *   property status: active
      *
-     *   display name: 'DryRunFlag'
-     */
-    readonly dryRunFlag: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -69,27 +72,45 @@ export namespace SeedExecutionRun {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionStatus'
-     */
-    readonly executionStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly runTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalRecordsWritten'
+     *   display name: 'RecordCount'
      */
-    readonly totalRecordsWritten: $PropType['integer'] | undefined;
+    readonly recordCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RunId'
+     */
+    readonly runId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'StartedAt'
+     */
+    readonly startedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SuiteId'
+     */
+    readonly suiteId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,16 +144,16 @@ export interface SeedExecutionRun extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SeedExecutionRun';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'runId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SeedExecutionRun.ObjectSet;
     props: SeedExecutionRun.Props;
     linksType: SeedExecutionRun.Links;
     strictProps: SeedExecutionRun.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'runId';
     apiName: 'SeedExecutionRun';
-    description: 'A single execution of the seed.ts script, tracking how many records were written to the PDS.';
+    description: 'A record of a single seed execution run, tracking record counts, validation digest, and execution outcome.';
     displayName: 'Seed Execution Run';
     icon: {
       type: 'blueprint';
@@ -141,19 +162,31 @@ export interface SeedExecutionRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       producedRecords: $ObjectMetadata.Link<FundBaselineRecord, true>;
-      validatedRuns: $ObjectMetadata.Link<TestAssertionSuite, false>;
+      validatedRun: $ObjectMetadata.Link<TestAssertionSuite, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'runId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedAt'
+       */
+      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -163,21 +196,9 @@ export interface SeedExecutionRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DryRunFlag'
-       */
-      dryRunFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,27 +208,45 @@ export interface SeedExecutionRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionStatus'
-       */
-      executionStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      runTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalRecordsWritten'
+       *   display name: 'RecordCount'
        */
-      totalRecordsWritten: $PropertyDef<'integer', 'nullable', 'single'>;
+      recordCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RunId'
+       */
+      runId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StartedAt'
+       */
+      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SuiteId'
+       */
+      suiteId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,7 +262,7 @@ export interface SeedExecutionRun extends $ObjectTypeDefinition {
     };
     rid: 'ri.SeedExecutionRun';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'runId';
     type: 'object';
     visibility: undefined;
   };
@@ -233,7 +272,7 @@ export const SeedExecutionRun = {
   type: 'object',
   apiName: 'SeedExecutionRun',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'runId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SeedExecutionRun',
